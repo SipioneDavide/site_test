@@ -10,6 +10,10 @@ upcoming = true
 text = "Extended abstract on [noise-adaptive tolls in congestion games](/publications/noise-adaptive-tolls-cphs/) at **IFAC CPHS 2026** in Los Angeles, joint work with Shinkyu Park (KAUST)."
 
 [[items]]
+when = "Dec 2026"
+text = "Seminar at the **Sonny Astani Department of Civil and Environmental Engineering**, USC, Los Angeles: [On Convexity of Optimal Multi-Commodity Freeway Network Control](/publications/convexity-multi-commodity-freeway-control-preprint/), from theory to implementation."
+
+[[items]]
 when = "Sep 2026"
 text = "Our paper on [fixed-time speed limits, ramp meters and CAVs](/publications/fixed-time-vsl-ramp-meters-cavs-itsc/) appears in the proceedings of **IEEE ITSC 2026**."
 
