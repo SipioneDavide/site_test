@@ -1,8 +1,7 @@
 # Newest first. `when` is the label shown; `upcoming = true` adds a badge.
 [[items]]
 when = "Dec 2026"
-upcoming = true
-text = "Presenting our [L-CSS paper on convex multi-commodity traffic assignment](/publications/convex-multi-commodity-dta-lcss/) at **IEEE CDC 2026** in Honolulu."
+text = "Presented our [L-CSS paper on convex multi-commodity traffic assignment](/publications/convex-multi-commodity-dta-lcss/) at **IEEE CDC 2026** in Honolulu."
 
 [[items]]
 when = "Dec 2026"
