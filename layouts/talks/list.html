@@ -20,11 +20,12 @@
   </p>
   {{ end }}
 
+  {{ with .Pages }}{{ partial "talk-map.html" . }}{{ end }}
   {{ with .Pages }}
   <ol class="timeline">
     {{ range .ByDate.Reverse }}
     {{ $up := .Date.After now }}
-    <li class="tl-item{{ if $up }} upcoming{{ end }}">
+    <li class="tl-item{{ if $up }} upcoming{{ end }}" data-place="{{ .Params.place }}">
       <div class="tl-date">{{ .Date.Format "Jan 2006" }}</div>
       <div class="tl-body">
         <div class="badges">

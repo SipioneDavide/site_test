@@ -722,3 +722,24 @@ p { margin: 0 0 var(--sp-3); }
 .sd-status::before { content: ""; flex: none; width: .55rem; height: .55rem; border-radius: 50%; background: var(--text); transform: translateY(-.05rem); }
 .sd-status.out::before { background: var(--jam); }
 .cg-swatch.sd-sw-car { background: var(--td-p1); width: .8rem; } .cg-swatch.sd-sw-truck { background: var(--td-p2); width: 1.3rem; }
+
+/* ---- Talks page: map ---------------------------------------------------- */
+.tm { margin: 0 0 var(--sp-5); max-width: 46rem; }
+.tm-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.tm-land { fill: none; stroke: var(--border-strong); stroke-width: 2.7; stroke-linecap: round; }
+.tm-pin { cursor: pointer; outline: none; }
+.tm-hit { fill: transparent; }
+.tm-ring { fill: var(--surface); stroke: var(--text); stroke-width: 2.2; transition: stroke .15s ease, transform .2s var(--ease); transform-box: fill-box; transform-origin: center; }
+.tm-core { fill: var(--accent); transition: fill .15s ease; }
+.tm-pin:hover .tm-ring, .tm-pin:focus-visible .tm-ring { stroke: var(--accent); transform: scale(1.15); }
+.tm-pin[aria-pressed="true"] .tm-ring { stroke: var(--accent); stroke-width: 2.8; }
+.tm-pin[aria-pressed="true"] .tm-core { fill: var(--text); }
+.tm-pin.upcoming .tm-ring { stroke: var(--accent); stroke-dasharray: 3 2.4; }
+.tm-label { font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none; }
+.tm-n { font-family: var(--font-mono); font-weight: 500; fill: var(--text-soft); }
+.tm-cap { margin-top: var(--sp-2); font-size: var(--step--1); color: var(--text-faint); min-height: 1.6em; }
+.tm-cap [data-tm-text] { color: var(--text-soft); }
+.tm-clear { font: inherit; font-size: var(--step--1); font-weight: 600; color: var(--accent); background: none; border: 0; padding: 0 0 0 .6rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.tm-clear[hidden] { display: none; }
+.timeline.is-filtered .tl-item:not(.is-match) { display: none; }
+@media (max-width: 640px) { .tm-label { font-size: 16px; stroke-width: 5px; } .tm-ring { stroke-width: 3; } .tm-hit { r: 30px; } }

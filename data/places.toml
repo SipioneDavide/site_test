@@ -1,0 +1,25 @@
+# Cities shown on the map of the Talks page. A talk points to one of them with
+# `place = "<key>"` in its front matter. `side` is where the label goes.
+[torino]
+name = "Torino"
+lat = 45.07
+lon = 7.69
+side = "above"
+
+[rio]
+name = "Rio de Janeiro"
+lat = -22.91
+lon = -43.17
+side = "right"
+
+[los_angeles]
+name = "Los Angeles"
+lat = 34.05
+lon = -118.24
+side = "right"
+
+[honolulu]
+name = "Honolulu"
+lat = 21.31
+lon = -157.86
+side = "below"

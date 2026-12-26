@@ -1,0 +1,50 @@
+{{/*
+  Map of the talks: a dot-matrix world (land mask in data/world_dots.json,
+  drawn at build time as one path) with a pin per city in data/places.toml
+  that has at least one talk (`place` param). Click a pin to filter the
+  timeline (assets/js/talk-map.js). Called with the talk pages as context.
+  Projection: equirectangular, 2 px per degree.
+*/}}
+{{- $pages := . -}}
+{{- $dots := hugo.Data.world_dots -}}
+{{- $step := float $dots.step -}}
+{{- $d := slice -}}
+{{- range $j, $row := $dots.mask -}}
+  {{- $y := add (mul $j 5.0) 2.5 -}}
+  {{- $shift := mul (mod $j 2) 2.5 -}}
+  {{- range $k, $c := split $row "" -}}
+    {{- if eq $c "1" -}}
+      {{- $d = $d | append (printf "M%g %gh.01" (add (mul $k 5.0) 2.5 $shift) $y) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $w := mul $dots.cols 5 -}}{{- $h := mul $dots.rows 5 -}}
+<figure class="tm rise rise-3" data-talk-map aria-label="Map of the places where I have given talks">
+  <svg class="tm-svg" viewBox="0 0 {{ $w }} {{ $h }}" role="img" aria-label="World map with a pin for each city where I have given talks">
+    <path class="tm-land" d="{{ delimit $d "" }}"/>
+    {{- range $key, $p := hugo.Data.places -}}
+      {{- $talks := where $pages "Params.place" $key -}}
+      {{- if $talks -}}
+        {{- $n := len $talks -}}
+        {{- $up := len (where $talks "Date" "gt" now) -}}
+        {{- $x := mul (add $p.lon 180.0) 2.0 -}}
+        {{- $y := mul (sub (float $dots.latMax) $p.lat) 2.0 -}}
+        {{- $dx := 0 -}}{{- $dy := 0 -}}{{- $anchor := "start" -}}
+        {{- if eq $p.side "right" -}}{{- $dx = 13 -}}{{- $dy = 4 -}}
+        {{- else if eq $p.side "left" -}}{{- $dx = -13 -}}{{- $dy = 4 -}}{{- $anchor = "end" -}}
+        {{- else if eq $p.side "above" -}}{{- $dy = -13 -}}{{- $anchor = "middle" -}}
+        {{- else -}}{{- $dy = 26 -}}{{- $anchor = "middle" -}}{{- end -}}
+    <g class="tm-pin{{ if eq $up $n }} upcoming{{ end }}" data-place="{{ $key }}" data-name="{{ $p.name }}" data-n="{{ $n }}" tabindex="0" role="button" aria-pressed="false" aria-label="{{ $p.name }}: {{ $n }} talk{{ if gt $n 1 }}s{{ end }}. Show only these talks." transform="translate({{ printf "%.1f" $x }} {{ printf "%.1f" $y }})">
+      <title>{{ $p.name }}: {{ $n }} talk{{ if gt $n 1 }}s{{ end }}</title>
+      <circle class="tm-hit" r="17"/>
+      <circle class="tm-ring" r="7.5"/>
+      <circle class="tm-core" r="3.2"/>
+      <text class="tm-label" x="{{ $dx }}" y="{{ $dy }}" text-anchor="{{ $anchor }}">{{ $p.name }}{{ if gt $n 1 }}<tspan class="tm-n" dx="4">×{{ $n }}</tspan>{{ end }}</text>
+    </g>
+      {{- end -}}
+    {{- end }}
+  </svg>
+  <figcaption class="tm-cap" aria-live="polite"><span data-tm-text>Click a pin to see the talks from that city.</span> <button type="button" class="tm-clear" data-tm-clear hidden>Show all</button></figcaption>
+</figure>
+{{- $js := resources.Get "js/talk-map.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

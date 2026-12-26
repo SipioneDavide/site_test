@@ -5,6 +5,7 @@ date = 2026-07-02
 type = "Workshop talk"
 venue = "Hacking Collective Behavior"
 location = "Politecnico di Torino, Italy"
+place = "torino"
 url = "https://collectivebehavior.polito.it/"
 +++
 

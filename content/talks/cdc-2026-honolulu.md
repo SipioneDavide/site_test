@@ -5,5 +5,6 @@ date = 2026-12-15
 type = "L-CSS paper at CDC"
 venue = "65th IEEE Conference on Decision and Control (CDC 2026)"
 location = "Honolulu, Hawaii, USA"
+place = "honolulu"
 paper = "/publications/convex-multi-commodity-dta-lcss/"
 +++
